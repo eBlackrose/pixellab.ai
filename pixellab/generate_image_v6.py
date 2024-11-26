@@ -25,7 +25,6 @@ class Base64Image(BaseModel):
 class GenerateImageV6Response(BaseModel):
     image: Base64Image
 
-
 def generate_image_v6(
     client: PixelLabClient,
     prompt: str,
@@ -33,7 +32,7 @@ def generate_image_v6(
     response = requests.post(
         f"{client.base_url}/generate-image-v6",
         headers=client.headers(),
-        json=dict(prompt=prompt),
+        json=dict(prompt),
     )
 
     return GenerateImageV6Response(**response.json())
